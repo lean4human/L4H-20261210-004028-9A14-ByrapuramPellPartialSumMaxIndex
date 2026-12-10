@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Indices zero and one take their explicit initial values. The first recursive output is P₂=2.",
+      "clause": "pell-recurrence",
+      "conclusion": "The frozen function gives the paper’s canonical Pell sequence Uₙ(2,−1) by the same initial values and recurrence.",
+      "definitions": "The two initial values are P₀=0 and P₁=1, and the multiplier on the immediately preceding term is 2.",
+      "dependencies": "Natural-number addition and multiplication suffice for the recurrence. Its output takes values in ℕ.",
+      "hypotheses": "The recursive pattern n+2 is evaluated only after the two base branches in the natural-number definition.",
+      "nonvacuity": "The initial value P₁=1 gives a positive term, and the first recursive step gives the next positive term.",
+      "quantifiers": "The paper imposes output index r>1. Writing r=n+2 makes the recurrence parameter n range over all nonnegative integers.",
+      "scope_and_credit": "Page 23 of Byrapuram et al. fixes this recurrence for the Pell sequence used in their Conjecture 18.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The index n is included in the sum even at n=1. The candidate filter omits index zero and includes index one.",
+      "clause": "partial-sum-and-greatest-index",
+      "conclusion": "IsGreatest requires membership at m, so m≥1 and Pₘ divides Sₙ, and requires j≤m for every eligible j.",
+      "definitions": "Finset.range (n+1) sums indices 0 through n. The zero term vanishes, giving the source sum from 1 through n.",
+      "dependencies": "The sum uses the frozen Pell recurrence. The natural order and divisibility give the comparisons in IsGreatest.",
+      "hypotheses": "Membership requires both 1≤j and divisibility in the direction Pⱼ ∣ Sₙ. Each clause supplies a positive length.",
+      "nonvacuity": "Since P₁=1, every eligible divisor set contains index one. The claimed maximum also has to be a member.",
+      "quantifiers": "For each positive length n, the eligible indices are all natural j≥1 with Pⱼ dividing that initial sum.",
+      "scope_and_credit": "The question preceding Table 8 on page 23 of Byrapuram et al. asks for the largest index with this divisibility.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k=0 this branch gives n=1, with initial sum P₁=1 and maximum 1 as displayed in Table 8.",
+      "clause": "length-4k-plus-1",
+      "conclusion": "The index 1 belongs to the eligible set, and every eligible j is at most 1. This encodes m at length 4k+1.",
+      "definitions": "At length 4k+1 the set contains positive indices of Pell terms dividing the initial sum to that length.",
+      "dependencies": "The clause uses the canonical Pell function, the initial sum at 4k+1, and the natural-number greatest element.",
+      "hypotheses": "Every natural k gives 4k+1≥1, which meets the positive-length condition without a separate guard.",
+      "nonvacuity": "Index 1 is positive and its term is 1, so the branch has an attained index for every k.",
+      "quantifiers": "The outer universal binder ranges over all k∈ℕ, corresponding to the nonnegative integer k in the manuscript.",
+      "scope_and_credit": "The first equality in Conjecture 18 of Byrapuram et al. gives maximum 1 for the residue-one length.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k=0 this branch covers n=2 and S₂=3, for which Table 8 gives greatest index 1.",
+      "clause": "length-4k-plus-2",
+      "conclusion": "The exact greatest positive index at length 4k+2 is asserted to equal 1, the second equality of the display.",
+      "definitions": "The divisor set uses the initial sum of length 4k+2 and retains all positive j whose Pell terms divide it.",
+      "dependencies": "This conclusion uses the frozen partial sum at 4k+2 and the standard upper-bound condition in IsGreatest.",
+      "hypotheses": "For every natural k the length 4k+2 is at least two, so the quantified k values all have positive sum length.",
+      "nonvacuity": "The Pell term at index 1 equals one and divides every partial sum. The clause also bounds every positive candidate.",
+      "quantifiers": "The outer quantifier covers each natural k, including zero, as in the first displayed formula of the manuscript.",
+      "scope_and_credit": "The second equality in Conjecture 18 of Byrapuram et al. is the assertion for the residue-two length.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first instance k=1 gives length 3 and index 2. The guard excludes the integer length −1 at k=0.",
+      "clause": "length-4k-minus-1",
+      "conclusion": "The clause requires that P₂ₖ divide the sum at length 4k−1 and that every positive dividing index be at most 2k.",
+      "definitions": "At length 4k−1, the partial sum is taken through that index and the proposed greatest divisor index is 2k.",
+      "dependencies": "The identity on page 24 supports the divisibility at 2k. The greatest-element condition also asserts the bound.",
+      "hypotheses": "The premise 1≤k makes 4k−1 positive and ensures natural subtraction has the same value as integer subtraction.",
+      "nonvacuity": "The selected index is at least two for all allowed k, and IsGreatest requires its Pell term to divide the sum.",
+      "quantifiers": "The binder ranges over all natural k with the premise 1≤k, equivalent to the integer range k≥1.",
+      "scope_and_credit": "The residue-three formula is part of Conjecture 18. Byrapuram et al. cite a product identity for its divisibility.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k=1 the claim concerns length 4 and index 3. At length zero every positive Pell index divides the empty sum.",
+      "clause": "length-4k",
+      "conclusion": "The formula asserts both P₂ₖ₊₁ ∣ S₄ₖ and that all positive dividing indices are bounded by 2k+1.",
+      "definitions": "This divisor set uses the partial sum through index 4k, with the proposed greatest positive index 2k+1.",
+      "dependencies": "The source product identity gives divisibility at the stated index. IsGreatest supplies the additional upper bound.",
+      "hypotheses": "The premise excludes zero length and keeps the partial sum within the positive-index question of §4.5.",
+      "nonvacuity": "The displayed index 2k+1 is positive throughout the domain and the clause explicitly requires membership.",
+      "quantifiers": "Every natural k satisfying 1≤k is covered. These are exactly the k giving positive lengths divisible by four.",
+      "scope_and_credit": "Byrapuram et al. pose the maximum in Conjecture 18 and use the product identity for the Pell-like sum rule in Theorem 19.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6ffcd645c1aa3ca3e5118849218e07a7b5c6a5a6c7292d0c4daaca29d47a173f",
+  "repository": "lean4human/L4H-20261210-004028-9A14-ByrapuramPellPartialSumMaxIndex",
+  "reviewer_operation": "site-review-fVH4bNy3lRYub61rY0J8wMcopXjoKzST9IfjXDvzVt8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section 4.5 on pages 23–24 defines the Pell recurrence and initial sums, asks for the largest dividing index before Table 8, and gives the four values in Conjecture 18. The audited README substrings and Target.lean passages cover the recurrence, the sum and greatest-index convention, and each of the four residue classes. The k domains follow from the positive sum lengths. Theorem 19 uses the product identities to give a separate sum rule for Pell-like sequences.",
+  "source_digest": "807021384d2eddbc01a52ba2c63519f7995fae78313cd4101c90954ac03a5860",
+  "target_id": "proposition"
+}
