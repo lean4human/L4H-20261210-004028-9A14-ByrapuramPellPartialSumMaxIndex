@@ -1,0 +1,115 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The Pell numbers are defined by\n$$P_0=0,\\qquad P_1=1,\\qquad P_{n+2}=2P_{n+1}+P_n\\quad(n\\ge 0).$$",
+      "id": "pell-recurrence",
+      "lean_fragment": "def byrapuramPell : ℕ → ℕ\n  | 0 => 0\n  | 1 => 1\n  | n + 2 => 2 * byrapuramPell (n + 1) + byrapuramPell n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive integer $n$, put $S_n^P=\\sum_{i=1}^n P_i$. Let $m_n^P$ be the greatest positive integer $j$ such that $P_j\\mid S_n^P$. Each asserted value $m$ must satisfy $P_m\\mid S_n^P$, and any positive index $j$ such that $P_j\\mid S_n^P$ must satisfy $j\\le m$.",
+      "id": "partial-sum-and-greatest-index",
+      "lean_fragment": "def byrapuramPellPartialSum (n : ℕ) : ℕ :=\n  ∑ i ∈ Finset.range (n + 1), byrapuramPell i\n\n/-- Byrapuram et al., Conjecture 18. -/\ndef wishpool_target_prop : Prop :=\n  (∀ k : ℕ, IsGreatest {j : ℕ | 1 ≤ j ∧ byrapuramPell j ∣ byrapuramPellPartialSum (4 * k + 1)} 1) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every integer $k\\ge 0$,\n$$m_{4k+1}^P=m_{4k+2}^P=1.$$",
+      "id": "length-4k-plus-1",
+      "lean_fragment": "(∀ k : ℕ, IsGreatest {j : ℕ | 1 ≤ j ∧ byrapuramPell j ∣ byrapuramPellPartialSum (4 * k + 1)} 1) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every integer $k\\ge 0$,\n$$m_{4k+1}^P=m_{4k+2}^P=1.$$",
+      "id": "length-4k-plus-2",
+      "lean_fragment": "(∀ k : ℕ, IsGreatest {j : ℕ | 1 ≤ j ∧ byrapuramPell j ∣ byrapuramPellPartialSum (4 * k + 2)} 1) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every integer $k\\ge 1$,\n$$m_{4k-1}^P=2k,\\qquad m_{4k}^P=2k+1.$$",
+      "id": "length-4k-minus-1",
+      "lean_fragment": "(∀ k : ℕ, 1 ≤ k →\n    IsGreatest {j : ℕ | 1 ≤ j ∧ byrapuramPell j ∣ byrapuramPellPartialSum (4 * k - 1)} (2 * k)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every integer $k\\ge 1$,\n$$m_{4k-1}^P=2k,\\qquad m_{4k}^P=2k+1.$$",
+      "id": "length-4k",
+      "lean_fragment": "(∀ k : ℕ, 1 ≤ k →\n    IsGreatest {j : ℕ | 1 ≤ j ∧ byrapuramPell j ∣ byrapuramPellPartialSum (4 * k)} (2 * k + 1))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d947d0c83164ce0b60ffb27037af542b9fe17c14",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target defines the same Pell recurrence and sums P₁ through Pₙ by a range containing the zero term. Its four IsGreatest clauses encode divisibility, positive selected indices, and an upper bound for every positive dividing index.",
+      "credit": "The original conjecture belongs to Nikhil Byrapuram, Adam Ge, Selena Ge, Sylvia Zia Lee, Rajarshi Mandal, Gordon Redwine, Soham Samanta, Daniel Wu, Danyang Xu, Ray Zhao, and Tanya Khovanova. The fixed TrureTuring theorem is recorded as a prior solution.",
+      "motivation": "Byrapuram and coauthors ask for the greatest positive Pell index whose term divides each initial partial sum. Table 8 suggests four formulas depending on the length modulo four.",
+      "statement": "For every integer $k\\ge 0$,\n$$m_{4k+1}^P=m_{4k+2}^P=1.$$\nFor every integer $k\\ge 1$,\n$$m_{4k-1}^P=2k,\\qquad m_{4k}^P=2k+1.$$",
+      "title": "Byrapuram et al.’s Conjecture 18 on the greatest Pell index dividing a partial sum"
+    },
+    "zh": {
+      "contribution": "Lean 目标定义相同的 Pell 递推，并用包含零项的范围表示从 P₁ 到 Pₙ 的部分和。四个 IsGreatest 子句编码整除性、所选下标为正以及所有正整除下标的上界。",
+      "credit": "原猜想归于 Nikhil Byrapuram、Adam Ge、Selena Ge、Sylvia Zia Lee、Rajarshi Mandal、Gordon Redwine、Soham Samanta、Daniel Wu、Danyang Xu、Ray Zhao 与 Tanya Khovanova。固定的 TrureTuring 定理登记为既有解答。",
+      "motivation": "Byrapuram 等人询问整除每个初始部分和的最大正 Pell 下标。表 8 提示最大下标由求和长度模四的余数决定。",
+      "statement": "对每个整数 $k\\ge 0$，有\n$$m_{4k+1}^P=m_{4k+2}^P=1.$$\n对每个整数 $k\\ge 1$，有\n$$m_{4k-1}^P=2k,\\qquad m_{4k}^P=2k+1.$$",
+      "title": "Byrapuram 等人的猜想 18：整除 Pell 部分和的最大下标"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-004028-9A14-ByrapuramPellPartialSumMaxIndex",
+  "review_scope": {
+    "boundary_cases": "At k=0 the first pair gives lengths 1 and 2. The last pair begins at k=1 with lengths 3 and 4. The guard keeps 4k−1 from truncating at zero in natural arithmetic.",
+    "correspondence": {
+      "conclusion": "Each Lean IsGreatest conclusion asserts membership of the displayed positive index and bounds every positive j whose Pell term divides the corresponding partial sum.",
+      "correspondence": "The paper's greatest-index convention and the frozen README semantics map directly to the four Lean conjunction members, with P₀ contributing zero to the sum.",
+      "definitions": "Page 23 initializes P₀=0 and P₁=1 and gives the recurrence at output index greater than one. Reindexing the recurrence by two gives the formula in the frozen manuscript and Lean. Summing P₀ through Pₙ in Lean gives the first n positive-index terms because P₀=0.",
+      "hypotheses": "Natural k expresses the nonnegative integer parameter in the first two branches. The last two branches require 1≤k to enforce the positive lengths 4k−1 and 4k.",
+      "reviewer": "site-review-fVH4bNy3lRYub61rY0J8wMcopXjoKzST9IfjXDvzVt8",
+      "scope": "All four clauses formalize Conjecture 18 for the Pell sequence Uₙ(2,−1). Theorem 19 addresses a separate partial-sum multiplier rule for Pell-like sequences.",
+      "source_statement": "Conjecture 18 specifies maxima 1 and 1 at lengths 4k+1 and 4k+2, and 2k and 2k+1 at lengths 4k−1 and 4k. The positive sum lengths in §4.5 give k≥0 for the first pair and k≥1 for the second."
+    },
+    "dependencies": "The target imports only the two stated Mathlib modules and uses Finset.range, divisibility, and IsGreatest. The solution cites the fixed TrureTuring result at revision b253d330cf4d798996da941c53ba792e34f46e40.",
+    "domains": "The Pell sequence takes natural indices and values. Every tested length n is positive, every candidate index j is at least one, and k ranges over the nonnegative integers with a positivity guard in the last two cases.",
+    "nonvacuity": "The first term P₁=1 divides every partial sum, so every candidate set contains 1. IsGreatest requires membership at the stated index and an upper bound for all members.",
+    "preparer": "site-publication-d947d0c83164ce0b60ffb27037af542b9fe17c14",
+    "reviewer": "site-review-fVH4bNy3lRYub61rY0J8wMcopXjoKzST9IfjXDvzVt8",
+    "source_sha256": "807021384d2eddbc01a52ba2c63519f7995fae78313cd4101c90954ac03a5860",
+    "target_digest": "b3333d558bc8e9d42ad318aa522d22893c608bdc0ffee4b096c7163218f87619"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Nikhil Byrapuram",
+      "Adam Ge",
+      "Selena Ge",
+      "Sylvia Zia Lee",
+      "Rajarshi Mandal",
+      "Gordon Redwine",
+      "Soham Samanta",
+      "Daniel Wu",
+      "Danyang Xu",
+      "Ray Zhao",
+      "Tanya Khovanova"
+    ],
+    "locator": "§4.5, p. 24, Conjecture 18. Page 23 defines the sequence, partial sums, and greatest-index question preceding Table 8.",
+    "path": "README.md",
+    "prior_credit": "Byrapuram and coauthors pose the four greatest-index formulas as Conjecture 18. Their paper gives Table 8 and records the product identities for $S_{4k-1}^P$ and $S_{4k}^P$. Theorem 19 uses those identities to give a summation rule for Pell-like sequences. The cited TrureTuring declaration proves all four greatest-index formulas for the Pell sequence.",
+    "revision": "d947d0c83164ce0b60ffb27037af542b9fe17c14",
+    "sha256": "807021384d2eddbc01a52ba2c63519f7995fae78313cd4101c90954ac03a5860"
+  },
+  "source_digest": "807021384d2eddbc01a52ba2c63519f7995fae78313cd4101c90954ac03a5860",
+  "sources": {
+    "README.md": {
+      "sha256": "807021384d2eddbc01a52ba2c63519f7995fae78313cd4101c90954ac03a5860"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Order.BigOperators.Group.Finset\nimport Mathlib.Order.Bounds.Basic\n\nopen scoped BigOperators\n\n/-- The Pell sequence with initial values zero and one. -/\ndef byrapuramPell : ℕ → ℕ\n  | 0 => 0\n  | 1 => 1\n  | n + 2 => 2 * byrapuramPell (n + 1) + byrapuramPell n\n\n/-- The sum through index n, with the zero term contributing zero. -/\ndef byrapuramPellPartialSum (n : ℕ) : ℕ :=\n  ∑ i ∈ Finset.range (n + 1), byrapuramPell i\n\n/-- Byrapuram et al., Conjecture 18. -/\ndef wishpool_target_prop : Prop :=\n  (∀ k : ℕ, IsGreatest {j : ℕ | 1 ≤ j ∧ byrapuramPell j ∣ byrapuramPellPartialSum (4 * k + 1)} 1) ∧\n  (∀ k : ℕ, IsGreatest {j : ℕ | 1 ≤ j ∧ byrapuramPell j ∣ byrapuramPellPartialSum (4 * k + 2)} 1) ∧\n  (∀ k : ℕ, 1 ≤ k →\n    IsGreatest {j : ℕ | 1 ≤ j ∧ byrapuramPell j ∣ byrapuramPellPartialSum (4 * k - 1)} (2 * k)) ∧\n  (∀ k : ℕ, 1 ≤ k →\n    IsGreatest {j : ℕ | 1 ≤ j ∧ byrapuramPell j ∣ byrapuramPellPartialSum (4 * k)} (2 * k + 1))\n",
+    "state": "preparing",
+    "target_digest": "b3333d558bc8e9d42ad318aa522d22893c608bdc0ffee4b096c7163218f87619"
+  },
+  "target_id": "proposition"
+}
