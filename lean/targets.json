@@ -24,6 +24,30 @@
           "value": "这些公式按项数模 4 的余数，给出每个正项数的 Pell 部分和所对应的最大整除下标。"
         }
       },
+      "review": {
+        "boundary_cases": "At k=0 the first pair gives lengths 1 and 2. The last pair begins at k=1 with lengths 3 and 4. The guard keeps 4k−1 from truncating at zero in natural arithmetic.",
+        "correspondence": {
+          "conclusion": "Each Lean IsGreatest conclusion asserts membership of the displayed positive index and bounds every positive j whose Pell term divides the corresponding partial sum.",
+          "correspondence": "The paper's greatest-index convention and the frozen README semantics map directly to the four Lean conjunction members, with P₀ contributing zero to the sum.",
+          "definitions": "Page 23 initializes P₀=0 and P₁=1 and gives the recurrence at output index greater than one. Reindexing the recurrence by two gives the formula in the frozen manuscript and Lean. Summing P₀ through Pₙ in Lean gives the first n positive-index terms because P₀=0.",
+          "hypotheses": "Natural k expresses the nonnegative integer parameter in the first two branches. The last two branches require 1≤k to enforce the positive lengths 4k−1 and 4k.",
+          "reviewer": "site-review-fVH4bNy3lRYub61rY0J8wMcopXjoKzST9IfjXDvzVt8",
+          "scope": "All four clauses formalize Conjecture 18 for the Pell sequence Uₙ(2,−1). Theorem 19 addresses a separate partial-sum multiplier rule for Pell-like sequences.",
+          "source_statement": "Conjecture 18 specifies maxima 1 and 1 at lengths 4k+1 and 4k+2, and 2k and 2k+1 at lengths 4k−1 and 4k. The positive sum lengths in §4.5 give k≥0 for the first pair and k≥1 for the second."
+        },
+        "dependencies": "The target imports only the two stated Mathlib modules and uses Finset.range, divisibility, and IsGreatest. The solution cites the fixed TrureTuring result at revision b253d330cf4d798996da941c53ba792e34f46e40.",
+        "domains": "The Pell sequence takes natural indices and values. Every tested length n is positive, every candidate index j is at least one, and k ranges over the nonnegative integers with a positivity guard in the last two cases.",
+        "evidence": {
+          "audit_sha256": "8d8397e85bbc396950cd2921abbedb564363021c1b1cbc6b257a49905a4f17b5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6ffcd645c1aa3ca3e5118849218e07a7b5c6a5a6c7292d0c4daaca29d47a173f"
+        },
+        "nonvacuity": "The first term P₁=1 divides every partial sum, so every candidate set contains 1. IsGreatest requires membership at the stated index and an upper bound for all members.",
+        "preparer": "site-publication-d947d0c83164ce0b60ffb27037af542b9fe17c14",
+        "reviewer": "site-review-fVH4bNy3lRYub61rY0J8wMcopXjoKzST9IfjXDvzVt8",
+        "source_sha256": "807021384d2eddbc01a52ba2c63519f7995fae78313cd4101c90954ac03a5860",
+        "target_digest": "b3333d558bc8e9d42ad318aa522d22893c608bdc0ffee4b096c7163218f87619"
+      },
       "source": {
         "authors": [
           "Nikhil Byrapuram",
@@ -44,7 +68,7 @@
         "revision": "d947d0c83164ce0b60ffb27037af542b9fe17c14",
         "sha256": "807021384d2eddbc01a52ba2c63519f7995fae78313cd4101c90954ac03a5860"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b3333d558bc8e9d42ad318aa522d22893c608bdc0ffee4b096c7163218f87619"
     }
   }
