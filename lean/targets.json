@@ -9,5 +9,43 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-004028-9A14-ByrapuramPellPartialSumMaxIndex",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $k\\ge 0$,\n$$m_{4k+1}^P=m_{4k+2}^P=1.$$\nFor every integer $k\\ge 1$,\n$$m_{4k-1}^P=2k,\\qquad m_{4k}^P=2k+1.$$",
+          "title": "Byrapuram et al.’s Conjecture 18 on the greatest Pell index dividing a partial sum",
+          "value": "The formulas give the exact greatest dividing index for every positive partial-sum length by its residue modulo four."
+        },
+        "zh": {
+          "statement": "对每个整数 $k\\ge 0$，有\n$$m_{4k+1}^P=m_{4k+2}^P=1.$$\n对每个整数 $k\\ge 1$，有\n$$m_{4k-1}^P=2k,\\qquad m_{4k}^P=2k+1.$$",
+          "title": "Byrapuram 等人的猜想 18：整除 Pell 部分和的最大下标",
+          "value": "这些公式按项数模 4 的余数，给出每个正项数的 Pell 部分和所对应的最大整除下标。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Nikhil Byrapuram",
+          "Adam Ge",
+          "Selena Ge",
+          "Sylvia Zia Lee",
+          "Rajarshi Mandal",
+          "Gordon Redwine",
+          "Soham Samanta",
+          "Daniel Wu",
+          "Danyang Xu",
+          "Ray Zhao",
+          "Tanya Khovanova"
+        ],
+        "locator": "§4.5, p. 24, Conjecture 18. Page 23 defines the sequence, partial sums, and greatest-index question preceding Table 8.",
+        "path": "README.md",
+        "prior_credit": "Byrapuram and coauthors pose the four greatest-index formulas as Conjecture 18. Their paper gives Table 8 and records the product identities for $S_{4k-1}^P$ and $S_{4k}^P$. Theorem 19 uses those identities to give a summation rule for Pell-like sequences. The cited TrureTuring declaration proves all four greatest-index formulas for the Pell sequence.",
+        "revision": "d947d0c83164ce0b60ffb27037af542b9fe17c14",
+        "sha256": "807021384d2eddbc01a52ba2c63519f7995fae78313cd4101c90954ac03a5860"
+      },
+      "state": "preparing",
+      "target_digest": "b3333d558bc8e9d42ad318aa522d22893c608bdc0ffee4b096c7163218f87619"
+    }
+  }
 }
